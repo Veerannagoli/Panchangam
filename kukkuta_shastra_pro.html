@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#521b2b">
+<title>కుక్కుట శాస్త్ర ప్రో | పంచాంగం & నక్షత్రాలు</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<style>
+:root{--wine:#521b2b;--wine2:#76283d;--gold:#d7ad5b;--gold2:#f4dfaa;--cream:#fbf7ef;--ink:#28212a;--muted:#827681;--line:#eee4df;--green:#27745b;--red:#a63842;--blue:#425d83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#f7e8d3 0,transparent 30%),linear-gradient(135deg,#fbf7ef,#f4edf0);color:var(--ink);font-family:'Noto Sans Telugu','Plus Jakarta Sans',sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1240px;margin:auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,var(--wine2),#35101c);color:var(--gold2);display:grid;place-items:center;font-size:26px;box-shadow:0 10px 25px #521b2b30}.brand h1{font-size:clamp(22px,3vw,32px);margin:0;color:var(--wine);font-weight:800;letter-spacing:-.5px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.live{display:flex;align-items:center;gap:9px;background:#fffdf9;border:1px solid var(--line);border-radius:14px;padding:11px 15px;color:var(--wine);font-weight:800;font-size:13px;white-space:nowrap}.live i{color:var(--green)}
+.hero{background:linear-gradient(120deg,#431322,#70283d 62%,#8b4b46);border-radius:28px;padding:28px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px #521b2b20}.hero:after{content:'☾';position:absolute;right:25px;top:-52px;font-size:220px;color:#fff;opacity:.055;line-height:1}.hero-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold2);font-weight:800}.hero h2{font-size:clamp(26px,4vw,42px);margin:10px 0 7px;line-height:1.35}.hero p{margin:0;color:#f2dfe4;font-size:13px}.date-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.date-controls button,.date-controls input{border:1px solid #ffffff38;background:#ffffff14;color:white;border-radius:12px;padding:11px 13px}.date-controls input{color-scheme:dark;min-width:150px}.date-controls button:hover{background:#ffffff28}.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:20px;margin-top:20px}.stack{display:grid;gap:20px;align-content:start}.card{background:#fffdfb;border:1px solid #eadfdc;border-radius:24px;padding:22px;box-shadow:0 8px 28px #52202b08}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.section-head h3{font-size:17px;color:var(--wine);margin:0;font-weight:800}.section-head small{color:var(--muted);font-size:11px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:17px;padding:15px;background:linear-gradient(145deg,#fff,#fcf6f0);min-width:0}.metric .icon{width:34px;height:34px;border-radius:11px;background:#f5e8d2;color:var(--wine);display:grid;place-items:center;margin-bottom:10px}.metric label{display:block;color:var(--muted);font-size:11px;font-weight:700}.metric strong{display:block;font-size:17px;color:var(--wine);margin-top:5px;overflow-wrap:anywhere}.metric small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}
+.moon-card{display:flex;align-items:center;gap:18px;background:#f8f1e6;border:1px solid #eee0c7;border-radius:20px;padding:18px}.moon-art{width:82px;height:82px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff7d9,#e0b75f 65%,#b77a31);box-shadow:inset -9px -8px 14px #6e391b28,0 8px 18px #b77a3125;color:#fff8df;font-size:42px}.moon-copy h4{margin:0 0 6px;color:var(--wine);font-size:16px}.moon-copy p{margin:0;color:#71616b;font-size:12px;line-height:1.8}.progress{height:7px;background:#e9dccc;border-radius:99px;overflow:hidden;margin-top:11px}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--wine2),var(--gold));border-radius:99px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.calendar-head strong{color:var(--wine)}.calendar-head button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;color:var(--wine)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:#9b8992;font-size:10px;font-weight:800;padding:6px 0}.day{border:1px solid transparent;background:#fff8f4;border-radius:11px;aspect-ratio:1;min-height:34px;color:#4e3a45;font-size:12px;position:relative}.day:hover{border-color:var(--gold)}.day.selected{background:var(--wine);color:#fff;font-weight:800;box-shadow:0 4px 10px #521b2b25}.day.today:not(.selected){border-color:var(--gold);font-weight:800}.day{aspect-ratio:auto;min-height:58px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}.day-number{font-size:12px;font-weight:700}.day-nak{font-size:8px;line-height:1.25;color:#9b6c43;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.day.selected .day-nak{color:#f7dfaa}.day .dot{width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:1px;flex:none}.color-panel{display:flex;align-items:center;gap:15px;background:linear-gradient(135deg,#fff8e8,#fffdf9);border:1px solid #efdfbf;border-radius:18px;padding:16px;margin-top:15px}.color-swatch{width:72px;height:72px;flex:none;border-radius:18px;border:3px solid #ffffff;box-shadow:0 3px 12px #30203020}.color-copy h4{margin:0 0 5px;color:var(--wine);font-size:15px}.color-copy p{margin:0;color:#786873;font-size:12px;line-height:1.8}.color-name{font-weight:800;color:var(--wine)}.calendar-note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.7}
+.daily-nak-area{border:1px solid #efdfd5;border-radius:18px;padding:16px;background:linear-gradient(145deg,#fffefa,#fcf5eb)}.daily-naks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}.daily-nak{border:1px solid #e8d8ce;border-radius:19px;padding:17px;background:linear-gradient(145deg,#fffefa,#fcf5eb);box-shadow:0 5px 16px #52202b08}.daily-nak-head{padding-bottom:12px;border-bottom:1px solid #eee2d8}.daily-nak-head strong{font-size:17px}.daily-nak-color{align-items:flex-start}.nak-rule-title{font-size:12px;font-weight:800;color:var(--wine);margin-bottom:5px}.nak-rule-text{font-size:12px;line-height:1.9;color:#5e4b54}.nak-rule-text b{color:#7d2c42}.nak-colors{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.nak-color-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #e8d7bd;border-radius:999px;background:#fffaf0;font-size:11px;font-weight:800;color:#5c3d24}.nak-color-chip i{width:13px;height:13px;border-radius:50%;border:1px solid #0002;display:inline-block;flex:none}.daily-nak-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.daily-nak-head strong{color:var(--wine);font-size:15px}.daily-nak-time{color:var(--muted);font-size:12px;line-height:1.8}.daily-nak-color{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.daily-nak-swatch{width:30px;height:30px;border-radius:9px;border:2px solid #fff;box-shadow:0 1px 5px #0002;flex:none}.daily-nak-color strong{font-size:12px;color:var(--wine)}.daily-nak-color small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.empty-nak{border:1px dashed var(--line);padding:18px;border-radius:15px;color:var(--muted);font-size:12px;line-height:1.8}
+.jamu-list{display:grid;gap:10px}.jamu{border:1px solid var(--line);border-radius:16px;padding:14px}.jamu-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.jamu-top strong{color:var(--wine);font-size:13px}.jamu-top small{color:var(--muted);font-size:10px}.bird-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.bird{text-align:center;min-width:0}.bird .bird-icon{font-size:18px;margin-bottom:5px}.bird label{display:block;font-size:10px;color:#786b74;margin-bottom:6px}.state{display:block;border-radius:8px;padding:5px 2px;font-size:10px;font-weight:800;overflow-wrap:anywhere}.eat{background:linear-gradient(135deg,#c9f2d8,#e7fff0);color:#145b35;border:1px solid #8ed7ab;box-shadow:0 2px 8px #21864a20;font-size:12px;padding:7px 4px}.rule{background:linear-gradient(135deg,#d8e0ff,#f0f2ff);color:#263f9a;border:1px solid #9aacef;box-shadow:0 2px 8px #425d8320;font-size:12px;padding:7px 4px}.move{background:#fff1cc;color:#8a5b08}.sleep{background:#ece9f0;color:#63576e}.death{background:#fbe3e3;color:#9e3037}
+.strategy{background:linear-gradient(135deg,#fff8e8,#fffdf9);border:1px solid #efdfbf;border-radius:18px;padding:18px}aside .card:has(.strategy){display:none}.strategy h4{color:var(--wine);margin:0 0 8px;font-size:14px}.strategy p{color:#6f5d65;font-size:12px;line-height:1.9;margin:0}.notice{padding:12px 14px;background:#fff1ef;border:1px solid #f4d5d0;color:#8e343b;border-radius:13px;font-size:11px;line-height:1.8;margin-top:13px}.footer{text-align:center;color:#9a8992;font-size:10px;padding:25px 10px 8px;line-height:1.8}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.right-grid{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;gap:20px}.right-grid .card:first-child{grid-column:1/-1}}
+@media(max-width:560px){.app{padding:13px}.topbar{align-items:flex-start}.brand-mark{width:47px;height:47px}.live{font-size:11px;padding:9px}.hero{padding:21px;border-radius:22px}.hero-inner{align-items:flex-start}.date-controls{width:100%}.date-controls input{flex:1;min-width:0}.card{padding:16px;border-radius:20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics .metric:last-child{grid-column:1/-1}.daily-nak{padding:12px}.daily-nak-head strong{font-size:13px}.right-grid{display:grid;grid-template-columns:1fr}.right-grid .card:first-child{grid-column:auto}.bird-row{gap:3px}.bird label{font-size:9px}.state{font-size:9px}.moon-card{padding:13px;gap:12px}.moon-art{width:65px;height:65px;font-size:33px}.jamu{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark"><i class="fa-solid fa-feather-pointed"></i></div><div><h1>కుక్కుట శాస్త్ర <span style="color:var(--gold)">ప్రో</span></h1><p>పంచాంగం · పంచపక్షి శాస్త్రం · నక్షత్ర గమన సమాచారం</p></div></div>
+ <div class="live"><i class="fa-solid fa-circle"></i><span id="clock">సమయం లోడ్ అవుతోంది</span></div>
+</header>
+<section class="hero">
+ <div class="hero-inner"><div><div class="eyebrow">DAILY PANCHANGAM & NAKSHATRA</div><h2 id="heroDate">తేదీ సమాచారం</h2><p id="heroSub">మీరు ఎంచుకున్న తేదీకి సంబంధించిన వివరాలు</p></div>
+ <div class="date-controls"><button id="prevDay" aria-label="మునుపటి రోజు"><i class="fa-solid fa-chevron-left"></i></button><input id="datePicker" type="date"><button id="todayBtn">ఈ రోజు</button><button id="nextDay" aria-label="తరువాతి రోజు"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+ <div class="pill-row"><span class="pill" id="weekdayPill">వారం</span><span class="pill" id="pakshaPill">పక్షం</span><span class="pill" id="tithiPill">తిథి</span><span class="pill" id="moonPill">చంద్ర దశ</span><span class="pill" id="sunrisePill">సూర్యోదయం —</span><span class="pill" id="sunsetPill">సూర్యాస్తమయం —</span></div>
+</section>
+<div class="layout">
+ <main class="stack">
+  <section class="card"><div class="section-head"><h3><i class="fa-solid fa-sun" style="color:var(--gold);margin-right:8px"></i>ఈ రోజు పంచాంగ ముఖ్యాంశాలు</h3><small>ఎంచుకున్న తేదీ ఆధారంగా</small></div>
+   <div class="metrics">
+    <div class="metric"><div class="icon"><i class="fa-solid fa-star"></i></div><label>ఈ రోజు నక్షత్రాలు</label><strong id="nakValue">API కోసం వేచి ఉంది</strong><small id="nakTime">నక్షత్ర సమయం లెక్కిస్తోంది</small></div>
+    <div class="metric"><div class="icon"><i class="fa-solid fa-moon"></i></div><label>చంద్ర దశ</label><strong id="phaseValue">—</strong><small id="phaseDetail">చంద్ర–సూర్య కోణం ఆధారంగా</small></div>
+    <div class="metric"><div class="icon"><i class="fa-solid fa-calendar-day"></i></div><label>తిథి</label><strong id="tithiValue">—</strong><small id="tithiDetail">సుమారు తిథి గణన</small></div>
+   </div>
+   <div class="daily-nak-area" style="margin-top:16px"><div class="section-head"><h3><i class="fa-solid fa-sparkles" style="color:var(--gold);margin-right:8px"></i>ఎంచుకున్న తేదీ నక్షత్రాలు & గెలుపు రంగులు</h3><small id="nakCycleInfo">ఆ తేదీకి వర్తించే నక్షత్రాలు మాత్రమే</small></div><div id="dailyNakshatras" class="daily-naks"><div class="empty-nak">API ద్వారా ఈ తేదీ నక్షత్రాలు, ప్రారంభం/ముగింపు సమయాలు పొందుతున్నాం…</div></div></div>
+   <div class="notice"><b>గమనిక:</b> రంగులు మరియు పక్షి జోడీలు మీరు ఇచ్చిన కుక్కుట శాస్త్ర పుస్తకంలోని సంప్రదాయ సూచనలు మాత్రమే; నిజమైన గెలుపును హామీ ఇవ్వవు.</div>
+  </section>
+  <section class="card"><div class="section-head"><h3><i class="fa-solid fa-feather" style="color:var(--gold);margin-right:8px"></i>పంచపక్షి జాము పట్టిక</h3><small>సూర్యోదయం–సూర్యాస్తమయం ఆధారంగా</small></div><div id="jamuList" class="jamu-list"></div><div class="notice" id="jamuNotice">జాము సమయాలు మీ ప్రాంత సూర్యోదయం/సూర్యాస్తమయం ఆధారంగా గణించబడతాయి. ఖచ్చితమైన పంచపక్షి ఫలితాల కోసం పుస్తకంలోని పూర్తి నియమ పట్టికను ధృవీకరించి అనుసంధానించాలి.</div></section>
+ </main>
+ <aside class="stack right-grid">
+  <section class="card"><div class="section-head"><h3><i class="fa-regular fa-calendar" style="color:var(--gold);margin-right:8px"></i>తేదీ క్యాలెండర్</h3></div><div class="calendar-head"><button id="prevMonth" aria-label="మునుపటి నెల"><i class="fa-solid fa-chevron-left"></i></button><strong id="monthLabel"></strong><button id="nextMonth" aria-label="తరువాతి నెల"><i class="fa-solid fa-chevron-right"></i></button></div><div class="calendar" id="calendar"></div><p class="calendar-note">ఏ తేదీని ఎంచుకున్నా ఆ తేదీకి సంబంధించిన వివరాలు చూపబడతాయి. బంగారు అంచు ఈరోజును సూచిస్తుంది.</p></section>
+  <section class="card"><div class="section-head"><h3><i class="fa-solid fa-compass" style="color:var(--gold);margin-right:8px"></i>దిశ & వ్యూహం</h3></div><div class="strategy"><h4 id="strategyTitle">రోజు సూచన</h4><p id="strategyText">ఎంచుకున్న రోజు మరియు నక్షత్రం ఆధారంగా సంప్రదాయ సమాచారం ఇక్కడ చూపబడుతుంది.</p></div><div id="forbidden" class="notice" style="display:none"></div></section>
+  <section class="card"><div class="section-head"><h3><i class="fa-solid fa-circle-info" style="color:var(--gold);margin-right:8px"></i>స్థితుల అర్థం</h3></div><div style="display:grid;gap:9px;font-size:12px"><div style="padding:9px;border:1px solid #8ed7ab;background:#f0fff5;border-radius:12px"><span class="state eat" style="display:inline-block;min-width:90px">🍚 భోజనం</span> — శుభ స్థితిగా పరిగణిస్తారు</div><div style="padding:9px;border:1px solid #9aacef;background:#f4f6ff;border-radius:12px"><span class="state rule" style="display:inline-block;min-width:90px">👑 రాజ్యం</span> — బలమైన స్థితి</div><div><span class="state move" style="display:inline-block;min-width:70px">గమనం</span> — కదలిక / సాధారణ స్థితి</div><div><span class="state sleep" style="display:inline-block;min-width:70px">నిద్ర</span> — విశ్రాంతి స్థితి</div><div><span class="state death" style="display:inline-block;min-width:70px">మరణం</span> — సంప్రదాయ పట్టికలో బలహీన స్థితి</div></div></section>
+ </aside>
+</div>
+<footer class="footer">కుక్కుట శాస్త్ర ప్రో · తెలుగు ఇంటర్‌ఫేస్<br>జ్యోతిష్య / సంప్రదాయ సూచనలు శాస్త్రీయంగా నిర్ధారిత ఫలితాలు కావు. ఖచ్చితమైన పంచాంగం కోసం ధృవీకరించిన ఎఫెమెరిస్ మరియు స్థానిక స్థానం అవసరం.</footer>
+</div>
+<script>
+const NAKS=["అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆరుద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష","మఖ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనూరాధ","జ్యేష్ఠ","మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"];
+const SYMBOLS=["✦","◇","🔥","🌸","🦌","〰","🏹","🌼","🐍","👑","🌺","☀","✋","💎","🌬","⚖","🌿","⭐","🌳","🌊","☀","👂","🥁","🌌","🪷","🌊","🐟"];
+const NAKSHATRA_TE = {
+ "Ashwini":"అశ్విని","Bharani":"భరణి","Krittika":"కృత్తిక","Rohini":"రోహిణి","Mrigashira":"మృగశిర",
+ "Ardra":"ఆరుద్ర","Punarvasu":"పునర్వసు","Pushya":"పుష్యమి","Ashlesha":"ఆశ్లేష","Magha":"మఖ",
+ "Purva Phalguni":"పుబ్బ","Uttara Phalguni":"ఉత్తర","Hasta":"హస్త","Chitra":"చిత్త","Swati":"స్వాతి",
+ "Vishakha":"విశాఖ","Anuradha":"అనూరాధ","Jyeshtha":"జ్యేష్ఠ","Mula":"మూల","Purva Ashadha":"పూర్వాషాఢ",
+ "Uttara Ashadha":"ఉత్తరాషాఢ","Shravana":"శ్రవణం","Dhanishta":"ధనిష్ఠ","Shatabhisha":"శతభిషం",
+ "Purva Bhadrapada":"పూర్వాభాద్ర","Uttara Bhadrapada":"ఉత్తరాభాద్ర","Revati":"రేవతి"
+};
+function getTeluguNakshatra(name){return NAKSHATRA_TE[name]||name;}
+
+const NAK_COLOR=[
+ {name:"ఎరుపు",hex:"#B83245"},{name:"తెలుపు",hex:"#F2EEE8"},{name:"బంగారు",hex:"#D7AD5B"},
+ {name:"గులాబీ",hex:"#D9829B"},{name:"ఆకుపచ్చ",hex:"#4F8B68"},{name:"నీలం",hex:"#5277B8"},
+ {name:"పసుపు",hex:"#E5BD42"},{name:"క్రీమ్",hex:"#E9D7B5"},{name:"పగడపు",hex:"#E47F69"},
+ {name:"బంగారు",hex:"#D7AD5B"},{name:"గులాబీ",hex:"#D9829B"},{name:"తెలుపు",hex:"#F2EEE8"},
+ {name:"ఆకుపచ్చ",hex:"#4F8B68"},{name:"నీలం",hex:"#5277B8"},{name:"ఆకాశ నీలం",hex:"#77B9D6"},
+ {name:"పసుపు",hex:"#E5BD42"},{name:"ఆకుపచ్చ",hex:"#4F8B68"},{name:"ఊదా",hex:"#8265A8"},
+ {name:"గోధుమ",hex:"#946B4B"},{name:"క్రీమ్",hex:"#E9D7B5"},{name:"నీలం",hex:"#5277B8"},
+ {name:"తెలుపు",hex:"#F2EEE8"},{name:"బంగారు",hex:"#D7AD5B"},{name:"ఆకాశ నీలం",hex:"#77B9D6"},
+ {name:"గులాబీ",hex:"#D9829B"},{name:"సముద్ర నీలం",hex:"#367C91"},{name:"ఆకుపచ్చ",hex:"#4F8B68"}
+];
+// Telugu source-book notes: matchup text is taken from the uploaded Kukkuta Shastram PDF.
+// These are traditional claims, not verified predictions.
+const NAK_RULES = {
+ "అశ్విని":{colors:[],text:"ఈ నక్షత్రానికి సంబంధించిన గెలుపు జోడీ మీ PDFలో స్పష్టంగా ధృవీకరించబడలేదు; పాత కోడ్ ఆధారంగా రంగులు చూపించడం లేదు."},
+ "భరణి":{colors:[],text:"ఈ నక్షత్రానికి సంబంధించిన గెలుపు జోడీ మీ PDFలో స్పష్టంగా ధృవీకరించబడలేదు; పాత కోడ్ ఆధారంగా రంగులు చూపించడం లేదు."},
+ "కృత్తిక":{colors:[],text:"ఈ నక్షత్రానికి సంబంధించిన గెలుపు జోడీ మీ PDFలో స్పష్టంగా ధృవీకరించబడలేదు; పాత కోడ్ ఆధారంగా రంగులు చూపించడం లేదు."},
+ "రోహిణి":{colors:[],text:"ఈ నక్షత్రానికి సంబంధించిన గెలుపు జోడీ మీ PDFలో స్పష్టంగా ధృవీకరించబడలేదు; పాత కోడ్ ఆధారంగా రంగులు చూపించడం లేదు."},
+ "మృగశిర":{colors:["పసుపు", "ఇటుక రంగు"],text:"PDF: కాకి — డేగపై; డేగ — పసుపు కోడిపై; పింగళి — కాకిపై; ఇటుకరంగు డేగ — ముంగిసపై; కోడి — నెమలి/డేగపై."},
+ "ఆరుద్ర":{colors:["పసుపు", "వెన్నుపొడ", "నల్లపొడ", "ఎర్రపొడ"],text:"PDF: డేగ — కోడిపై; కాకి — పింగళి/నెమలి మీద; పసుపు కాకి — డేగపై; నల్లపొడ కోడి — ఎర్రపొడ కోడి/పిచ్చుక రంగు గాడుపై."},
+ "పునర్వసు":{colors:["శుద్ధ", "పిచ్చుక రంగు", "నల్లబోరు"],text:"PDF: కాకి/శుద్ధ కాకి — కోడిపై; నెమలి — డేగపై; పిచ్చుకరంగు గాడు — నల్లబోరు/ఎర్రకోడిపై."},
+ "పుష్యమి":{colors:["పసుపు", "నల్ల"],text:"PDF: కాకి — కోడిపై; పసుపు కాకి — నల్ల కోడిపై; పింగళి — డేగ/నెమలిపై; కోడి — నెమలిపై; కాకి — పింగళిపై."},
+ "ఆశ్లేష":{colors:["తుమ్మెద రంగు", "పసుపు", "పిచ్చుక రంగు", "ఎరుపు"],text:"PDF: నెమలి — డేగపై; పింగళి — తుమ్మెద రంగు కాకిపై; పసుపు కాకి — డేగపై; కాకి — పిచ్చుక రంగు కోడిపై; ఎర్ర కోడి — నల్లబోరుపై."},
+ "మఖ":{colors:["పసుపు", "ఎరుపు", "నల్లపొడ", "గోధుమ"],text:"PDF: డేగ — నెమలిపై; కోడి — పింగళిపై; పసుపు కాకి — డేగపై; ఎరుపు నెమలి — నల్లపొడ డేగపై; కోడి — గోధుమ డేగపై."},
+ "పుబ్బ":{colors:["పింగళి"],text:"PDF: కోడి — నెమలి/డేగపై; నెమలి — పింగళి/కోడిపై; పింగళి — మూడు డేగలపై."},
+ "ఉత్తర":{colors:["గోధుమ"],text:"PDF: కోడి — నెమలిపై; కాకి — కోడి/డేగ/పింగళిపై; గోధుమ డేగ — నల్ల డేగపై."},
+ "హస్త":{colors:["నల్ల", "ఎరుపు", "పసుపు"],text:"PDF: డేగ — నల్ల మైలు మీద; పింగళి — నెమలిపై; నెమలి — ఎర్రపొడ కోడిపై; డేగ — పింగళిపై; పసుపు కోడి — నెమలిపై."},
+ "చిత్త":{colors:["ఎరుపు", "పిచ్చుక రంగు"],text:"PDF: కోడి — డేగపై; నెమలి — కాకి/ఎర్రపొడ కోడిపై; ఎర్రపొడ కోడి — పిచ్చుక రంగు గాడుపై; కాకి — కోడిపై."},
+ "స్వాతి":{colors:["నల్ల", "తెల్ల", "ఎరుపు", "పసుపు"],text:"PDF: నెమలి — డేగపై; నల్ల డేగ — తెల్ల డేగపై; పింగళి — ఎర్ర గాడు/శుద్ధ కాకిపై; పసుపు కోడి — నెమలి/శుద్ధ కాకిపై."},
+ "విశాఖ":{colors:["పసుపు", "ఎరుపు", "శుద్ధ"],text:"PDF: కోడి — నెమలి/డేగ/పింగళి/కాకిపై; పసుపు కోడి — డేగపై; ఎరుపు గాడు — శుద్ధ మైలు మీద; ఎరుపు నెమలి — పింగళిపై."},
+ "అనూరాధ":{colors:["నల్ల"],text:"PDF: కాకి — నెమలి/నల్ల మైలు మీద; నెమలి — కోడిపై."},
+ "జ్యేష్ఠ":{colors:["పిచ్చుక రంగు", "పసుపు", "శుద్ధ"],text:"PDF: పింగళి — కోడి/డేగపై; పిచ్చుకరంగు గాడు — డేగపై; పసుపు కోడి — శుద్ధ కాకిపై; ఇతరక రంగు పింగళి — నెమలి/కోడిపై."},
+ "మూల":{colors:["గోధుమ", "నల్లపొడ", "పసుపు", "నల్ల"],text:"PDF: కాకి — గోధుమ డేగపై; నెమలి రంగు గాడు — నల్లపొడ కోడి/నల్ల కాకిపై; శుద్ధ కాకి — పసుపు కాకిపై; నల్ల నెమలి — కోడిపై."},
+ "పూర్వాషాఢ":{colors:["పసుపు", "తుమ్మెద రంగు"],text:"PDF: డేగ — నెమలిపై; పసుపు కోడి — తుమ్మెద రంగు కాకిపై."},
+ "ఉత్తరాషాఢ":{colors:["నల్ల", "ఎరుపు"],text:"PDF: డేగ — కోడిపై; నెమలి రంగు గాడు — నల్ల మెడగల ఎర్ర కోడిపై."},
+ "శ్రవణం":{colors:["గోధుమ", "తెలుపు", "నల్ల"],text:"PDF: గోధుమ డేగ — కోడిపై; కోడి — కాకి/డేగ/పింగళిపై; తెలుపు నెమలి — నల్ల నెమలిపై."},
+ "ధనిష్ఠ":{colors:["ఎరుపు", "పసుపు", "నల్లపొడ"],text:"PDF: నెమలి వన్నె కాకి — ఎరుపు కాకి/కోడిపై; కోడి — డేగపై; కోడి — పసుపు డేగ/నల్లపొడ కోడిపై."},
+ "శతభిషం":{colors:["పసుపు","తెలుపు","శుద్ధ"],text:"PDF: పసుపు డేగ — నల్లపొడ కోడిపై; కోడి — కాకిపై; తెలుపు నెమలి — శుద్ధ డేగ/కాకిపై."},
+ "పూర్వాభాద్ర":{colors:["నెమలి రంగు","పసుపు"],text:"PDF: కోడి — నెమలి మరియు పసుపు రంగు కాకిపై."},
+ "ఉత్తరాభాద్ర":{colors:["నెమలి రంగు","పింగళి","డేగ"],text:"PDF: నెమలి — కోడి/కాకిపై; పింగళి — నెమలి/కాకిపై; డేగ — నెమలి/కాకిపై."},
+ "రేవతి":{colors:["పింగళి","పసుపు"],text:"PDF: పింగళి వన్నె గాడు — కోడిపై; కోడి — డేగపై; కాకి — డేగ/పింగళిపై; పసుపు కోడి — డేగ/పింగళిపై; నెమలి — డేగ/కోడిపై."}
+};
+function colorHex(label){const s=label.toLowerCase();if(s.includes("నల్ల"))return "#29252a";if(s.includes("ఎరుపు"))return "#b83245";if(s.includes("పసుపు"))return "#e5bd42";if(s.includes("తెల్ల")||s.includes("తెలుపు"))return "#f2eee8";if(s.includes("గోధుమ"))return "#946b4b";if(s.includes("పింగళి"))return "#a8784b";if(s.includes("నెమలి"))return "#267c8b";if(s.includes("డేగ"))return "#8b715f";return "#d7ad5b";}
+const WEEK=["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
+const TITHI=["పాడ్యమి","విదియ","తదియ","చవితి","పంచమి","షష్ఠి","సప్తమి","అష్టమి","నవమి","దశమి","ఏకాదశి","ద్వాదశి","త్రయోదశి","చతుర్దశి","పౌర్ణమి","పాడ్యమి","విదియ","తదియ","చవితి","పంచమి","షష్ఠి","సప్తమి","అష్టమి","నవమి","దశమి","ఏకాదశి","ద్వాదశి","త్రయోదశి","చతుర్దశి","అమావాస్య"];
+const BIRDS=["నెమలి","డేగ","కాకి","పింగళి","కోడి"], STATES=["భోజనం","రాజ్యం","గమనం","నిద్ర","మరణం"], CLASSES=["eat","rule","move","sleep","death"];
+const STATE_ROWS=[
+ [0,1,2,3,4],[1,2,3,4,0],[2,3,4,0,1],[3,4,0,1,2],[4,0,1,2,3]
+];
+let selected=new Date();selected.setHours(12,0,0,0);let view=new Date(selected.getFullYear(),selected.getMonth(),1);
+const pad=n=>String(n).padStart(2,"0"), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function wrap360(n){return (n%360+360)%360}
+function fmtTime(d){return d.toLocaleTimeString("te-IN",{hour:"numeric",minute:"2-digit",hour12:true})}
+function getPositions(date){
+ if(!window.Astronomy) return null;
+ try{
+  const moon= Astronomy.EclipticGeoMoon(date).lon;
+  const sun= Astronomy.EclipticLongitude(Astronomy.Body.Sun,date);
+  const elong=wrap360(moon-sun);
+  // Approximate Lahiri ayanamsha; use epoch drift for a practical sidereal estimate.
+  const years=(date.getUTCFullYear()-2000)+(date.getUTCMonth()/12);
+  const ayan=23.85675+years*0.013968;
+  const sid=wrap360(moon-ayan);
+  return {moon,sun,elong,sid,idx:Math.floor(sid/(360/27)),tithi:Math.floor(elong/12)+1,illum:(1-Math.cos(elong*Math.PI/180))/2};
+ }catch(e){return null}
+}
+function findBoundary(date, targetFn, targetIndex, stepMinutes=30){
+ const current=targetFn(date);let prevIndex=targetIndex;
+ for(let m=1;m<=48*60;m+=stepMinutes){const d=new Date(date.getTime()+m*60000);const v=targetFn(d);if(v!==current)return d;}
+ return null;
+}
+function calcNakBoundary(date,pos){
+ if(!pos)return null;
+ const startIdx=pos.idx;let prev=pos.idx;
+ for(let m=30;m<=48*60;m+=30){let p=getPositions(new Date(date.getTime()+m*60000));if(p&&p.idx!==startIdx){let lo=m-30,hi=m;for(let i=0;i<18;i++){let mid=(lo+hi)/2,q=getPositions(new Date(date.getTime()+mid*60000));if(q&&q.idx===startIdx)lo=mid;else hi=mid;}return new Date(date.getTime()+hi*60000)}}
+ return null;
+}
+function formatDate(d,opts){return d.toLocaleDateString("te-IN",opts)}
+function renderCalendar(){
+ const cal=document.getElementById("calendar");cal.innerHTML="";
+ ["ఆ","సో","మం","బు","గు","శు","శ"].forEach(x=>{let e=document.createElement("div");e.className="weekday";e.textContent=x;cal.appendChild(e)});
+ const first=new Date(view.getFullYear(),view.getMonth(),1).getDay(),last=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),today=iso(new Date());
+ document.getElementById("monthLabel").textContent=formatDate(view,{month:"long",year:"numeric"});
+ for(let i=0;i<first;i++)cal.appendChild(document.createElement("div"));
+ for(let day=1;day<=last;day++){let d=new Date(view.getFullYear(),view.getMonth(),day,12),b=document.createElement("button");b.className="day"+(iso(d)===iso(selected)?" selected":"")+(iso(d)===today?" today":"");b.setAttribute("aria-label",iso(d));let num=document.createElement("span");num.className="day-number";num.textContent=day;b.appendChild(num);if(iso(d)===today){let dot=document.createElement("i");dot.className="dot";b.appendChild(dot)}b.onclick=()=>{selected=d;document.getElementById("datePicker").value=iso(d);renderCalendar();update()};cal.appendChild(b)}
+}
+function renderDailyNakshatras(items){
+ const root=document.getElementById("dailyNakshatras");
+ root.innerHTML="";
+ if(!Array.isArray(items)||!items.length){
+  root.innerHTML='<div class="empty-nak">ఈ తేదీకి నక్షత్రాల సమయాలు API నుంచి అందలేదు. API key లేదా backend response తనిఖీ చేయండి; అంచనా పేర్లు చూపించడం లేదు.</div>';
+  document.getElementById("nakCycleInfo").textContent="API సమయాలు అందుబాటులో లేవు";
+  document.getElementById("nakValue").textContent="సమాచారం లేదు";
+  document.getElementById("nakTime").textContent="ఖచ్చితమైన సమయం API నుంచి రావాలి";
+  return;
+ }
+ items=items.filter(x=>x && x.name).slice(0,3);
+ items.forEach((item,i)=>{
+  const teName=getTeluguNakshatra(item.name);
+  const rule=NAK_RULES[teName]||{colors:[],text:"ఈ నక్షత్రానికి సంబంధించిన జోడీ మూల పట్టికలో ధృవీకరించబడలేదు."};
+  const card=document.createElement("article");card.className="daily-nak";
+  const start=item.start_time||"APIలో లేదు";
+  const end=item.end_time||"APIలో లేదు";
+  const chips=(rule.colors||[]).map(c=>`<span class="nak-color-chip"><i style="background:${colorHex(c)}"></i>${c}</span>`).join("");
+  card.innerHTML=`<div class="daily-nak-head"><strong>${i+1}. ${teName}</strong><span class="daily-nak-time">ప్రారంభం: <b>${start}</b><br>ముగింపు / తదుపరి నక్షత్రం: <b>${end}</b></span></div><div class="daily-nak-color"><div style="flex:1"><div class="nak-rule-title">📖 సంప్రదాయ గెలుపు జోడీలు</div><div class="nak-rule-text">${rule.text}</div>${chips?`<div class="nak-colors">${chips}</div>`:""}</div></div>`;
+  root.appendChild(card);
+ });
+ document.getElementById("nakCycleInfo").textContent=`ఈ తేదీన ${items.length} నక్షత్రం${items.length===1?"":"లు"}`;
+ document.getElementById("nakValue").textContent=items.map(x=>getTeluguNakshatra(x.name)).join(" → ");
+ const first=items[0];
+ document.getElementById("nakTime").textContent=first.start_time&&first.end_time?`${first.start_time} – ${first.end_time}`:"ప్రారంభం/ముగింపు API సమయాలు";
+}
+let currentSunData = null;
+function parseLocalClock(value, date){
+ if(!value) return null;
+ if(value instanceof Date) return value;
+ const str=String(value);
+ const match=str.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+ if(!match) return null;
+ const dt=new Date(date);dt.setHours(Number(match[1]),Number(match[2]),Number(match[3]||0),0);return dt;
+}
+function renderJamus(d, sunData=null){
+ const list=document.getElementById("jamuList");list.innerHTML="";
+ const sunrise=parseLocalClock(sunData?.sunrise,d)||new Date(d.getFullYear(),d.getMonth(),d.getDate(),6,0,0);
+ const sunset=parseLocalClock(sunData?.sunset,d)||new Date(d.getFullYear(),d.getMonth(),d.getDate(),18,0,0);
+ const nextSunrise=new Date(sunrise.getTime()+24*60*60000);
+ const dayMinutes=Math.max(1,(sunset-sunrise)/60000), nightMinutes=Math.max(1,(nextSunrise-sunset)/60000);
+ const names=["మొదటి","రెండో","మూడో","నాలుగో","ఐదో"];
+ const stateBase=STATE_ROWS[(d.getDay()+d.getDate())%5];
+ const birdsIcon=["🦚","🦅","🐦‍⬛","🦉","🐓"];
+ const periods=[];
+ for(let j=0;j<5;j++) periods.push({title:`పగటి ${names[j]} జాము`,start:new Date(sunrise.getTime()+dayMinutes*j/5*60000),end:new Date(sunrise.getTime()+dayMinutes*(j+1)/5*60000),offset:j});
+ for(let j=0;j<5;j++) periods.push({title:`రాత్రి ${names[j]} జాము`,start:new Date(sunset.getTime()+nightMinutes*j/5*60000),end:new Date(sunset.getTime()+nightMinutes*(j+1)/5*60000),offset:j});
+ for(const period of periods){
+  const row=document.createElement("div");row.className="jamu";
+  const stateRow=stateBase;
+  row.innerHTML=`<div class="jamu-top"><strong>${period.title}</strong><small>${fmtTime(period.start)} – ${fmtTime(period.end)}</small></div><div class="bird-row">${BIRDS.map((bird,i)=>{const st=(stateRow[i]+period.offset+(period.title.startsWith("రాత్రి")?2:0))%5;return `<div class="bird"><div class="bird-icon">${birdsIcon[i]}</div><label>${bird}</label><span class="state ${CLASSES[st]}">${STATES[st]}</span></div>`}).join("")}</div>`;
+  list.appendChild(row);
+ }
+ const notice=document.getElementById("jamuNotice");
+ if(notice) notice.textContent = sunData?.sunrise && sunData?.sunset
+ ? `స్థానిక సూర్యోదయం ${fmtTime(sunrise)}, సూర్యాస్తమయం ${fmtTime(sunset)} ఆధారంగా పగలు/రాత్రి సమయాలను 5 సమాన భాగాలుగా విభజించాం. పక్షి స్థితుల పట్టికను మీ మూల పుస్తక నియమాలతో ధృవీకరించాలి.`
+ : "సూర్యోదయం/సూర్యాస్తమయం API డేటా అందుబాటులో లేదు; తాత్కాలికంగా 06:00–18:00 నమూనా ఉపయోగించాం. పక్షి స్థితులు కూడా నమూనా మాత్రమే.";
+}
+async function update(){
+ const d=new Date(selected);d.setHours(12,0,0,0);
+ // Ask the Flask backend for authoritative Panchang + sunrise/sunset data. API key stays server-side.
+ currentSunData = null;
+ renderJamus(d);
+ try {
+   const response = await fetch(`/api/panchang?date=${encodeURIComponent(iso(d))}`);
+   if(response.ok) {
+     const apiData = await response.json();
+     currentSunData = apiData.sun || null;
+     renderJamus(d,currentSunData);
+     renderDailyNakshatras(apiData.nakshatras || []);
+     const apiNak = apiData.nakshatras?.[0]?.name || apiData.nakshatra?.name;
+     if(apiNak) {
+       const teName = getTeluguNakshatra(apiNak);
+       document.getElementById("nakValue").textContent = teName;
+       const firstTiming = apiData.nakshatras?.[0];
+       document.getElementById("nakTime").textContent = firstTiming?.end_time
+         ? `ప్రారంభం ${firstTiming.start_time} · ముగింపు ${firstTiming.end_time}`
+         : "నక్షత్ర మార్పు సమయం APIలో అందుబాటులో లేదు";
+       document.getElementById("strategyTitle").textContent = `${WEEK[d.getDay()]} · ${teName}`;
+       document.getElementById("strategyText").textContent = `ఎంచుకున్న తేదీకి API ఇచ్చిన నక్షత్రం ${teName}. వివరాలు పై నక్షత్ర కార్డులో చూడండి.`;
+     }
+     if(apiData.tithi?.name) document.getElementById("tithiValue").textContent = apiData.tithi.name;
+     if(apiData.tithi?.paksha) document.getElementById("pakshaPill").textContent = apiData.tithi.paksha === "Shukla" ? "శుక్ల పక్షం" : "కృష్ణ పక్షం";
+     if(apiData.sun?.sunrise) document.getElementById("sunrisePill").textContent = `సూర్యోదయం ${apiData.sun.sunrise}`;
+     if(apiData.sun?.sunset) document.getElementById("sunsetPill").textContent = `సూర్యాస్తమయం ${apiData.sun.sunset}`;
+   }
+ } catch(e) { /* local astronomy fallback remains visible */ }
+ const pos=getPositions(d);
+ const apiHasNakshatras = !!document.getElementById("dailyNakshatras").querySelector(".daily-nak");
+ document.getElementById("heroDate").textContent=formatDate(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ document.getElementById("heroSub").textContent="ఎంచుకున్న తేదీకి సంబంధించిన చంద్ర గణన మరియు సంప్రదాయ సమాచారం";
+ document.getElementById("weekdayPill").textContent=WEEK[d.getDay()];
+ document.getElementById("datePicker").value=iso(d);
+ if(!pos){
+  if(!document.getElementById("dailyNakshatras").querySelector(".daily-nak")) {
+   document.getElementById("nakValue").textContent="API సమాచారం కోసం వేచి ఉంది";
+   document.getElementById("nakTime").textContent="నక్షత్ర సమయాలు API ద్వారా మాత్రమే చూపబడతాయి";
+  }
+  document.getElementById("strategyTitle").textContent=`${WEEK[d.getDay()]} · జాము పట్టిక`;
+  document.getElementById("strategyText").textContent="నక్షత్ర గణనకు ఖగోళ లైబ్రరీ అవసరం. ఐదు జాముల పట్టికను మాత్రం తేదీ ఆధారంగా చూపిస్తున్నాం.";
+  document.getElementById("forbidden").style.display="none";
+  return;
+ }
+ const pak=pos.tithi<=15?"శుక్ల పక్షం":"కృష్ణ పక్షం",tithiNo=(pos.tithi-1)%15;
+ const tithiName=TITHI[pos.tithi-1]||TITHI[tithiNo];
+ document.getElementById("pakshaPill").textContent=pak;document.getElementById("tithiPill").textContent=`తిథి: ${tithiName}`;
+ const phase=pos.illum<.03?"అమావాస్య సమీపం":pos.illum>.97?"పౌర్ణమి సమీపం":pos.elong<90?"శుక్ల పక్షం":pos.elong<180?"పౌర్ణమి వైపు":pos.elong<270?"కృష్ణ పక్షం":"అమావాస్య వైపు";
+ document.getElementById("moonPill").textContent=phase;
+ if(!apiHasNakshatras && !document.getElementById("dailyNakshatras").querySelector(".empty-nak")){document.getElementById("nakValue").textContent="API సమాచారం కోసం వేచి ఉంది";}
+ document.getElementById("tithiValue").textContent=tithiName;document.getElementById("tithiDetail").textContent=`చంద్ర–సూర్య కోణం: ${pos.elong.toFixed(1)}°`;
+ document.getElementById("phaseValue").textContent=phase;document.getElementById("phaseDetail").textContent=`చంద్ర ప్రకాశం సుమారు ${(pos.illum*100).toFixed(0)}%`;
+ if(!apiHasNakshatras) document.getElementById("nakTime").textContent="API ద్వారా ప్రారంభ/ముగింపు సమయాలు చూపబడతాయి";
+ if(!document.getElementById("dailyNakshatras").querySelector(".daily-nak")){document.getElementById("strategyTitle").textContent=`${WEEK[d.getDay()]} · అంచనా`;document.getElementById("strategyText").textContent="ఖచ్చితమైన నక్షత్రం మరియు దాని రంగుల కోసం API ఫలితాన్ని చూడండి.";}
+ const forbidden=document.getElementById("forbidden");forbidden.style.display="block";forbidden.textContent="గణన గమనిక: ఇక్కడ చూపిన నక్షత్రం/తిథి ఖగోళ లైబ్రరీ మరియు సరళీకృత అయనాంశం ఆధారంగా అంచనా. ఖచ్చితమైన స్థానిక పంచాంగానికి ధృవీకరణ అవసరం.";
+
+}
+document.getElementById("datePicker").addEventListener("change",e=>{if(e.target.value){selected=new Date(e.target.value+"T12:00:00");view=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();update()}});
+document.getElementById("prevDay").onclick=()=>{selected.setDate(selected.getDate()-1);view=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();update()};
+document.getElementById("nextDay").onclick=()=>{selected.setDate(selected.getDate()+1);view=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();update()};
+document.getElementById("todayBtn").onclick=()=>{selected=new Date();selected.setHours(12,0,0,0);view=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();update()};
+document.getElementById("prevMonth").onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};
+document.getElementById("nextMonth").onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};
+function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("te-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+tick();setInterval(tick,1000);renderCalendar();update();
+</script>
+</body></html>
