@@ -7,7 +7,9 @@ from flask import Flask, jsonify, request, send_from_directory
 from dotenv import load_dotenv
 
 load_dotenv()
-app = Flask(__name__, static_folder=".", static_url_path="")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# static_folder=None: do NOT serve the whole project folder (that would expose app.py / .env).
+app = Flask(__name__, static_folder=None)
 API_KEY = os.getenv("NAVAMSHA_API_KEY", "").strip()
 API_BASE = "https://api.navamsha.in/api/v1/panchang"
 DEFAULT_LAT = float(os.getenv("LATITUDE", "16.8145"))
@@ -17,7 +19,12 @@ IST = ZoneInfo("Asia/Kolkata")
 
 @app.get("/")
 def index():
-    return send_from_directory(".", "kukkuta_shastra_pro.html")
+    return send_from_directory(BASE_DIR, "kukkuta_shastra_pro.html")
+
+@app.get("/assets/<path:filename>")
+def assets(filename):
+    # Only the assets/ folder (logo, icons) is public.
+    return send_from_directory(os.path.join(BASE_DIR, "assets"), filename, max_age=86400)
 
 def request_api(endpoint, local_dt, lat, lon, tz):
     payload = {
