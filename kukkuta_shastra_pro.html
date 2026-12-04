@@ -256,6 +256,8 @@ a{color:inherit}
     <span class="pill"><svg class="ic"><use href="#i-moon"/></svg><span id="moonPill">చంద్ర దశ</span></span>
     <span class="pill"><svg class="ic"><use href="#i-sunrise"/></svg><span id="sunrisePill">సూర్యోదయం —</span></span>
     <span class="pill"><svg class="ic"><use href="#i-sunset"/></svg><span id="sunsetPill">సూర్యాస్తమయం —</span></span>
+    <span class="pill"><svg class="ic"><use href="#i-moon"/></svg><span id="moonrisePill">చంద్రోదయం —</span></span>
+    <span class="pill"><svg class="ic"><use href="#i-moon"/></svg><span id="moonsetPill">చంద్రాస్తమయం —</span></span>
    </div>
   </section>
  </div>
@@ -541,6 +543,7 @@ async function update(){
  renderJamus(d);
  showNakLoading();
  document.getElementById("sunrisePill").textContent="సూర్యోదయం —";document.getElementById("sunsetPill").textContent="సూర్యాస్తమయం —";
+ document.getElementById("moonrisePill").textContent="చంద్రోదయం —";document.getElementById("moonsetPill").textContent="చంద్రాస్తమయం —";
  paintLocal(d); // instant local values while the server answers
  try {
    const response = await fetch(`/api/panchang?date=${encodeURIComponent(iso(d))}`);
@@ -566,6 +569,8 @@ async function update(){
      if(apiData.tithi?.paksha){ apiPaksha = apiData.tithi.paksha === "Shukla" ? "శుక్ల పక్షం" : "కృష్ణ పక్షం"; document.getElementById("pakshaPill").textContent = apiPaksha; }
      if(apiData.sun?.sunrise) document.getElementById("sunrisePill").textContent = `సూర్యోదయం ${apiData.sun.sunrise}`;
      if(apiData.sun?.sunset) document.getElementById("sunsetPill").textContent = `సూర్యాస్తమయం ${apiData.sun.sunset}`;
+     if(apiData.moon?.moonrise) document.getElementById("moonrisePill").textContent = `చంద్రోదయం ${apiData.moon.moonrise}`;
+     if(apiData.moon?.moonset) document.getElementById("moonsetPill").textContent = `చంద్రాస్తమయం ${apiData.moon.moonset}`;
    } else {
      console.warn("Panchang API responded with", response.status);
      renderDailyNakshatras([]);
@@ -586,8 +591,9 @@ document.getElementById("nextMonth").onclick=()=>{view.setMonth(view.getMonth()+
 function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("te-IN",{hour:"numeric",minute:"2-digit",hour12:true})}
 document.querySelectorAll("#jamuTabs button").forEach(b=>b.addEventListener("click",()=>setJamuMode(b.dataset.mode)));
 // Set this to the address of your Kodimetraa home page to show the back arrow in the header.
-const HOME_URL="https://kodimitra-1.onrender.com/";
+const HOME_URL="";
 if(HOME_URL){const h=document.getElementById("homeLink");h.href=HOME_URL;h.hidden=false;}
 tick();setInterval(tick,15000);renderCalendar();update();
+
 </script>
 </body></html>
