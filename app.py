@@ -210,42 +210,21 @@ def panchang():
                         "end_datetime": ends[idx].isoformat(),
                     })
 
-        # Get sunrise/sunset and moonrise/moonset from their dedicated API endpoints.
+        # Get sunrise/sunset from the dedicated documented endpoint.
         sun = {}
-        moon = {}
         try:
             sun_result = request_api("sun-times", morning, lat, lon, tz)
             sun = sun_result.get("sun", sun_result.get("sun_times", sun_result)) or {}
         except requests.RequestException:
-            app.logger.exception("Navamsha sun-times request failed")
-
-        try:
-            moon_result = request_api("moon-times", morning, lat, lon, tz)
-            moon = moon_result.get("moon", moon_result.get("moon_times", moon_result)) or {}
-        except requests.RequestException:
-            app.logger.exception("Navamsha moon-times request failed")
-
-        def event_time(data, *keys):
-            for key in keys:
-                value = data.get(key)
-                if value:
-                    if isinstance(value, dict):
-                        value = value.get("time") or value.get("datetime") or value.get("date_time") or value.get("value")
-                    if value:
-                        return value
-            return None
-
-        sunrise = event_time(sun, "sunrise", "sunrise_time", "sunrise_at")
-        sunset = event_time(sun, "sunset", "sunset_time", "sunset_at")
-        moonrise = event_time(moon, "moonrise", "moonrise_time", "moonrise_at")
-        moonset = event_time(moon, "moonset", "moonset_time", "moonset_at")
+            sun = {}
+        sunrise = sun.get("sunrise") or sun.get("sunrise_time")
+        sunset = sun.get("sunset") or sun.get("sunset_time")
 
         return jsonify({
             "nakshatra": {"name": full_nak.get("name") or (items[0]["name"] if items else None), "pada": full_nak.get("pada"), "lord": full_nak.get("lord")},
             "nakshatras": items,
             "tithi": {"name": tithi.get("name"), "paksha": tithi.get("paksha")},
             "sun": {"sunrise": sunrise, "sunset": sunset},
-            "moon": {"moonrise": moonrise, "moonset": moonset},
             "source": "Navamsha Panchang API",
         })
     except requests.RequestException as exc:
