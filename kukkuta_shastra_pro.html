@@ -8,9 +8,7 @@
 <title>కుక్కుట శాస్త్ర ప్రో | పంచాంగం & నక్షత్రాలు</title>
 <link rel="icon" href="/assets/kodimetraa-logo-sm.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/assets/kodimetraa-icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@600;700&display=swap" rel="stylesheet">
+<link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --maroon:#510b18; --maroon-2:#741a29; --maroon-deep:#30050d;
@@ -319,7 +317,7 @@ a{color:inherit}
  </footer>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="/assets/vendor/astronomy.browser.min.js"></script>
 <script>
 const NAKS=["అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆరుద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష","మఖ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనూరాధ","జ్యేష్ఠ","మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"];
 const SYMBOLS=["✦","◇","🔥","🌸","🦌","〰","🏹","🌼","🐍","👑","🌺","☀","✋","💎","🌬","⚖","🌿","⭐","🌳","🌊","☀","👂","🥁","🌌","🪷","🌊","🐟"];
@@ -527,7 +525,16 @@ function paintLocal(d){
  if(!document.getElementById("dailyNakshatras").querySelector(".daily-nak")){document.getElementById("strategyTitle").textContent=`${WEEK[d.getDay()]} · అంచనా`;document.getElementById("strategyText").textContent="ఖచ్చితమైన నక్షత్రం మరియు దాని రంగుల కోసం API ఫలితాన్ని చూడండి.";}
  const forbidden=document.getElementById("forbidden");forbidden.style.display="block";forbidden.textContent="గణన గమనిక: ఇక్కడ చూపిన నక్షత్రం/తిథి ఖగోళ లైబ్రరీ మరియు సరళీకృత అయనాంశం ఆధారంగా అంచనా. ఖచ్చితమైన స్థానిక పంచాంగానికి ధృవీకరణ అవసరం.";
 }
+function showCalcError(){
+ const none="సమాచారం లేదు";
+ document.getElementById("tithiValue").textContent=none;document.getElementById("tithiDetail").textContent="ఇప్పుడు అందుబాటులో లేదు";
+ document.getElementById("tithiPill").textContent="తిథి: —";document.getElementById("pakshaPill").textContent="—";
+ document.querySelectorAll("#jamuList .jamu time").forEach(t=>t.textContent=none);
+ document.querySelectorAll("#jamuList .now-badge").forEach(b=>b.remove());
+ document.querySelectorAll("#jamuList .is-now").forEach(r=>r.classList.remove("is-now"));
+}
 async function update(){
+ let failed=false;
  const d=new Date(selected);d.setHours(12,0,0,0);
  const myReq=++reqId;
  apiTithi=null;apiPaksha=null;
@@ -563,14 +570,17 @@ async function update(){
      if(apiData.sun?.sunset) document.getElementById("sunsetPill").textContent = `సూర్యాస్తమయం ${apiData.sun.sunset}`;
    } else {
      console.warn("Panchang API responded with", response.status);
+     failed=true;
      renderDailyNakshatras([]);
    }
  } catch(e) {
    if(myReq!==reqId) return;
    console.warn("Panchang API unreachable", e);
+   failed=true;
    renderDailyNakshatras([]);
  }
  paintLocal(d);
+ if(failed) showCalcError();
 }
 document.getElementById("datePicker").addEventListener("change",e=>{if(e.target.value){selected=new Date(e.target.value+"T12:00:00");view=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();update()}});
 document.getElementById("prevDay").onclick=()=>{selected.setDate(selected.getDate()-1);view=new Date(selected.getFullYear(),selected.getMonth(),1);renderCalendar();update()};

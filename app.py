@@ -1,8 +1,9 @@
 import os
+import math
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
-import requests
+import swisseph as swe
 from flask import Flask, jsonify, request, send_from_directory
 from dotenv import load_dotenv
 
@@ -10,11 +11,8 @@ load_dotenv()
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # static_folder=None: do NOT serve the whole project folder (that would expose app.py / .env).
 app = Flask(__name__, static_folder=None)
-API_KEY = os.getenv("NAVAMSHA_API_KEY", "").strip()
-API_BASE = "https://api.navamsha.in/api/v1/panchang"
-DEFAULT_LAT = float(os.getenv("LATITUDE", "16.8145"))
-DEFAULT_LON = float(os.getenv("LONGITUDE", "81.5260"))
-DEFAULT_TZ = float(os.getenv("TIMEZONE", "5.5"))
+DEFAULT_LAT = float(os.getenv("LATITUDE", "16.766256"))
+DEFAULT_LON = float(os.getenv("LONGITUDE", "81.481834"))
 IST = ZoneInfo("Asia/Kolkata")
 
 @app.get("/")
@@ -26,21 +24,65 @@ def assets(filename):
     # Only the assets/ folder (logo, icons) is public.
     return send_from_directory(os.path.join(BASE_DIR, "assets"), filename, max_age=86400)
 
-def request_api(endpoint, local_dt, lat, lon, tz):
-    payload = {
-        "year": local_dt.year, "month": local_dt.month, "date": local_dt.day,
-        "hours": local_dt.hour, "minutes": local_dt.minute,
-        "seconds": local_dt.second, "latitude": lat, "longitude": lon,
-        "timezone": tz,
-    }
-    response = requests.post(
-        f"{API_BASE}/{endpoint}",
-        headers={"X-API-Key": API_KEY, "Content-Type": "application/json"},
-        json=payload, timeout=20,
-    )
-    response.raise_for_status()
-    body = response.json()
-    return body.get("output", body)
+# Offline calculations: Swiss Ephemeris, Moshier mode (no data files), Lahiri ayanamsa.
+NAKSHATRAS = [
+    "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu",
+    "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta",
+    "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha",
+    "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada",
+    "Uttara Bhadrapada", "Revati",
+]
+LORDS = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"]
+TITHIS = [
+    "Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami",
+    "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi",
+]
+
+def julian_day(dt):
+    u = dt.astimezone(ZoneInfo("UTC"))
+    return swe.julday(u.year, u.month, u.day, u.hour + u.minute / 60 + u.second / 3600)
+
+def sidereal_longitude(jd, body):
+    # Set on every call: the sidereal mode can be per-thread, and Flask is threaded.
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    values, _ = swe.calc_ut(jd, body, swe.FLG_MOSEPH | swe.FLG_SIDEREAL)
+    return values[0] % 360
+
+def nakshatra_at(dt):
+    moon = sidereal_longitude(julian_day(dt), swe.MOON)
+    span = 360 / 27
+    index = int(moon // span) % 27
+    return {"name": NAKSHATRAS[index], "pada": int((moon % span) // (span / 4)) + 1,
+            "lord": LORDS[index % 9]}
+
+def tithi_at(dt):
+    jd = julian_day(dt)
+    angle = (sidereal_longitude(jd, swe.MOON) - sidereal_longitude(jd, swe.SUN)) % 360
+    index = int(angle // 12)  # 0-29
+    paksha = "Shukla" if index < 15 else "Krishna"
+    name = "Purnima" if index == 14 else "Amavasya" if index == 29 else TITHIS[index % 15]
+    return {"name": name, "paksha": paksha}
+
+def sun_times(day, lat, lon):
+    """Sunrise/sunset (upper limb, with refraction) as 24-hour IST HH:MM."""
+    start = julian_day(datetime(day.year, day.month, day.day, tzinfo=IST))
+    out = {}
+    for key, event in (("sunrise", swe.CALC_RISE), ("sunset", swe.CALC_SET)):
+        status, times = swe.rise_trans(start, swe.SUN, event, (lon, lat, 0), 1013.25, 15, swe.FLG_MOSEPH)
+        if status != 0 or not 0 <= times[0] - start < 1:
+            raise swe.Error(f"No {key} on {day} at this location")
+        y, m, d, hours = swe.revjul(times[0])
+        utc = datetime(y, m, d, tzinfo=ZoneInfo("UTC")) + timedelta(hours=hours, seconds=30)
+        out[key] = utc.astimezone(IST).strftime("%H:%M")
+    return out
+
+def calculate(endpoint, local_dt, lat, lon):
+    """Return the same shapes the page's server code previously received."""
+    if endpoint == "nakshatra":
+        return nakshatra_at(local_dt)
+    if endpoint == "full":
+        return {"tithi": tithi_at(local_dt), "nakshatra": nakshatra_at(local_dt)}
+    return sun_times(local_dt.date(), lat, lon)
 
 def get_nakshatra_object(result):
     # Dedicated /nakshatra endpoint can return its data directly or nested.
@@ -73,12 +115,12 @@ def parse_transition(value, day):
 
 
 def lookup_nakshatra(at, lat, lon, tz):
-    result = request_api("nakshatra", at, lat, lon, tz)
+    result = calculate("nakshatra", at, lat, lon)
     obj = get_nakshatra_object(result)
     return (obj.get("name") or result.get("name"), obj, result)
 
 def find_api_transition(start_dt, start_name, day_end, lat, lon, tz):
-    """Find the next API-reported Nakshatra change; binary-search to minute if no end time is supplied."""
+    """Find the next calculated Nakshatra change; binary-search to minute if no end time is supplied."""
     cursor = start_dt
     step = timedelta(hours=2)
     while cursor < day_end:
@@ -110,23 +152,23 @@ def get_end_time(nak_obj, result):
 
 @app.get("/api/panchang")
 def panchang():
-    if not API_KEY:
-        return jsonify({"error": "NAVAMSHA_API_KEY is not configured on the server"}), 503
     try:
         chosen = date.fromisoformat(request.args.get("date", date.today().isoformat()))
         lat = float(request.args.get("latitude", DEFAULT_LAT))
         lon = float(request.args.get("longitude", DEFAULT_LON))
-        tz = float(request.args.get("timezone", DEFAULT_TZ))
+        tz = 5.5  # IST
+        if not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180):
+            raise ValueError("latitude/longitude out of range")
         midnight = datetime(chosen.year, chosen.month, chosen.day, 0, 1, tzinfo=IST)
         morning = datetime(chosen.year, chosen.month, chosen.day, 6, 0, tzinfo=IST)
 
-        # Main daily Panchang response (weekday/tithi and a fallback current nakshatra).
-        result = request_api("full", morning, lat, lon, tz)
+        # Main daily Panchang values (weekday/tithi and a fallback current nakshatra).
+        result = calculate("full", morning, lat, lon)
         tithi = result.get("tithi", {}) or {}
         full_nak = result.get("nakshatra", {}) or {}
 
-        # Build the selected day's Nakshatra intervals by querying the API at intervals.
-        # This avoids trusting an optional/missing end_time field from the provider.
+        # Build the selected day's Nakshatra intervals by calculating at intervals.
+        # Transition times are located by search.
         day_start = datetime(chosen.year, chosen.month, chosen.day, 0, 0, tzinfo=IST)
         day_end = day_start + timedelta(days=1)
 
@@ -210,25 +252,19 @@ def panchang():
                         "end_datetime": ends[idx].isoformat(),
                     })
 
-        # Get sunrise/sunset from the dedicated documented endpoint.
-        sun = {}
-        try:
-            sun_result = request_api("sun-times", morning, lat, lon, tz)
-            sun = sun_result.get("sun", sun_result.get("sun_times", sun_result)) or {}
-        except requests.RequestException:
-            sun = {}
-        sunrise = sun.get("sunrise") or sun.get("sunrise_time")
-        sunset = sun.get("sunset") or sun.get("sunset_time")
+        sun = calculate("sun-times", morning, lat, lon)
+        sunrise = sun["sunrise"]
+        sunset = sun["sunset"]
 
         return jsonify({
             "nakshatra": {"name": full_nak.get("name") or (items[0]["name"] if items else None), "pada": full_nak.get("pada"), "lord": full_nak.get("lord")},
             "nakshatras": items,
             "tithi": {"name": tithi.get("name"), "paksha": tithi.get("paksha")},
             "sun": {"sunrise": sunrise, "sunset": sunset},
-            "source": "Navamsha Panchang API",
+            "source": "Swiss Ephemeris (offline)",
         })
-    except requests.RequestException as exc:
-        return jsonify({"error": "Panchang API request failed", "details": str(exc)}), 502
+    except swe.Error as exc:
+        return jsonify({"error": "Panchang calculation failed", "details": str(exc)}), 500
     except (ValueError, TypeError) as exc:
         return jsonify({"error": "Invalid request", "details": str(exc)}), 400
 
