@@ -305,6 +305,7 @@ a{color:inherit}
     </details>
    </div>
    <div id="jamuList" class="jamu-list" data-mode="day"></div>
+   <div class="notice"><svg class="ic"><use href="#i-info"/></svg><p id="jamuNotice">జాము సమయాలు మీ ప్రాంత సూర్యోదయం/సూర్యాస్తమయం ఆధారంగా గణించబడతాయి. ఖచ్చితమైన పంచపక్షి ఫలితాల కోసం పుస్తకంలోని పూర్తి నియమ పట్టికను ధృవీకరించి అనుసంధానించాలి.</p></div>
   </section>
 
   <!-- Kept for the calculation script; intentionally not shown (as in the original design). -->
@@ -491,6 +492,10 @@ function renderJamus(d, sunData=null){
   row.innerHTML=`<div class="jamu-top"><div class="jamu-title"><strong>${period.title}</strong>${isNow?'<span class="now-badge">ఇప్పుడు</span>':''}</div><time>${fmtTime(period.start)} – ${fmtTime(period.end)}</time></div><div class="bird-row">${BIRDS.map((bird,i)=>{const st=(stateRow[i]+period.offset+(period.title.startsWith("రాత్రి")?2:0))%5;return `<div class="bird"><span class="bird-name">${bird}</span><span class="state ${CLASSES[st]}">${STATES[st]}</span></div>`}).join("")}</div>`;
   list.appendChild(row);
  }
+ const notice=document.getElementById("jamuNotice");
+ if(notice) notice.textContent = sunData?.sunrise && sunData?.sunset
+ ? `స్థానిక సూర్యోదయం ${fmtTime(sunrise)}, సూర్యాస్తమయం ${fmtTime(sunset)} ఆధారంగా పగలు/రాత్రి సమయాలను 5 సమాన భాగాలుగా విభజించాం. పక్షి స్థితుల పట్టికను మీ మూల పుస్తక నియమాలతో ధృవీకరించాలి.`
+ : "సూర్యోదయం/సూర్యాస్తమయం డేటా అందుబాటులో లేదు; తాత్కాలికంగా 06:00–18:00 నమూనా ఉపయోగించాం. పక్షి స్థితులు కూడా నమూనా మాత్రమే.";
  setJamuMode(jamuMode);
 }
 const TITHI_EN={"Pratipada":"పాడ్యమి","Dwitiya":"విదియ","Tritiya":"తదియ","Chaturthi":"చవితి","Panchami":"పంచమి","Shashthi":"షష్ఠి","Saptami":"సప్తమి","Ashtami":"అష్టమి","Navami":"నవమి","Dashami":"దశమి","Ekadashi":"ఏకాదశి","Dwadashi":"ద్వాదశి","Trayodashi":"త్రయోదశి","Chaturdashi":"చతుర్దశి","Purnima":"పౌర్ణమి","Amavasya":"అమావాస్య"};
@@ -591,7 +596,7 @@ document.getElementById("nextMonth").onclick=()=>{view.setMonth(view.getMonth()+
 function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("te-IN",{hour:"numeric",minute:"2-digit",hour12:true})}
 document.querySelectorAll("#jamuTabs button").forEach(b=>b.addEventListener("click",()=>setJamuMode(b.dataset.mode)));
 // Set this to the address of your Kodimetraa home page to show the back arrow in the header.
-const HOME_URL="";
+const HOME_URL="https://kodimitra-1.onrender.com/";
 if(HOME_URL){const h=document.getElementById("homeLink");h.href=HOME_URL;h.hidden=false;}
 tick();setInterval(tick,15000);renderCalendar();update();
 
